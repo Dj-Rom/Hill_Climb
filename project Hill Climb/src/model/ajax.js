@@ -26,8 +26,7 @@ export function storeInfo() {
 }
 function lockGetReady(callresult) {
   if (callresult.error != undefined) alert(callresult.error1);else {
-    // нам всё равно, что было прочитано -
-    // всё равно перезаписываем
+    // Overwrite the stored payload regardless of the previous value.
     let info = new Object();
     let records = new Array();
     records.push(dataRecordPred);

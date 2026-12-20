@@ -54,7 +54,7 @@ document.addEventListener("keyup", eo => {
   }
 });
 let timer = null;
-// На первое срабатывание реагируем всегда
+// Always respond to the first tilt event.
 let oldAngle = 1000;
 window.addEventListener('deviceorientation', function (eo) {
   eo = eo || window.event;
@@ -63,8 +63,8 @@ window.addEventListener('deviceorientation', function (eo) {
   let delta = Math.abs(angle - oldAngle);
   oldAngle = angle;
   if (delta < 2)
-    // Если уголо наклона изменился не сильно
-    return; // выходим
+    // Ignore minor tilt angle changes.
+    return;
   if (timer) clearTimeout(timer);
   timer = setTimeout(function () {
     timer = null;
